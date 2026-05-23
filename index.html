@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيد الأضحى المبارك</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a1a0f;
+    min-height: 100vh;
+    font-family: 'Tajawal', sans-serif;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  /* Stars background */
+  .stars-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Moon */
+  .moon {
+    position: fixed;
+    top: 40px; left: 60px;
+    width: 80px; height: 80px;
+    z-index: 1;
+    animation: moonGlow 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes moonGlow {
+    from { filter: drop-shadow(0 0 10px #c8a84b) drop-shadow(0 0 30px #c8a84b88); }
+    to { filter: drop-shadow(0 0 20px #f0d060) drop-shadow(0 0 60px #f0d06088); }
+  }
+
+  /* Lanterns */
+  .lantern {
+    position: fixed;
+    top: -10px;
+    z-index: 2;
+    animation: swing 4s ease-in-out infinite;
+    transform-origin: top center;
+  }
+  .lantern:nth-child(1) { left: 8%; animation-delay: 0s; }
+  .lantern:nth-child(2) { right: 8%; animation-delay: -2s; }
+  .lantern:nth-child(3) { left: 25%; animation-delay: -1s; }
+  .lantern:nth-child(4) { right: 25%; animation-delay: -3s; }
+
+  @keyframes swing {
+    0%, 100% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg); }
+  }
+
+  /* Main card */
+  .card {
+    position: relative;
+    z-index: 10;
+    background: linear-gradient(145deg, #0d2b16 0%, #0a1f10 50%, #071408 100%);
+    border: 2px solid #c8a84b55;
+    border-radius: 32px;
+    padding: 50px 60px;
+    max-width: 700px;
+    width: 92%;
+    text-align: center;
+    box-shadow:
+      0 0 60px #c8a84b22,
+      0 0 120px #00420022,
+      inset 0 1px 0 #c8a84b33;
+    animation: cardAppear 1.5s ease forwards;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  @keyframes cardAppear {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Decorative corners */
+  .card::before, .card::after {
+    content: '❧';
+    position: absolute;
+    color: #c8a84b;
+    font-size: 28px;
+    opacity: 0.5;
+  }
+  .card::before { top: 16px; right: 24px; }
+  .card::after { bottom: 16px; left: 24px; transform: rotate(180deg); }
+
+  /* Eid title */
+  .eid-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(2.2rem, 6vw, 3.5rem);
+    color: #f0d060;
+    text-shadow: 0 0 30px #f0d06088, 0 0 60px #c8a84b44;
+    margin-bottom: 8px;
+    animation: textShimmer 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes textShimmer {
+    from { text-shadow: 0 0 20px #f0d060aa, 0 0 40px #c8a84b44; }
+    to   { text-shadow: 0 0 40px #ffffff88, 0 0 80px #f0d06066; }
+  }
+
+  .sub-title {
+    font-size: 1.1rem;
+    color: #8dbf8d;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+    opacity: 0.9;
+  }
+
+  /* Sheep container */
+  .sheep-container {
+    margin: 20px auto;
+    position: relative;
+    width: 200px;
+    height: 200px;
+    animation: sheepBob 2.5s ease-in-out infinite;
+  }
+
+  @keyframes sheepBob {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* Hearts floating */
+  .hearts-row {
+    font-size: 1.6rem;
+    margin: 16px 0;
+    animation: heartBeat 1.5s ease-in-out infinite;
+  }
+
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+
+  /* Message */
+  .message {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+    color: #e8d5a0;
+    line-height: 1.9;
+    margin: 20px 0;
+  }
+
+  .love-text {
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    color: #ff8fa3;
+    text-shadow: 0 0 20px #ff8fa388;
+    font-weight: 700;
+    margin: 16px 0;
+    animation: lovePulse 2s ease-in-out infinite;
+  }
+
+  @keyframes lovePulse {
+    0%, 100% { transform: scale(1); color: #ff8fa3; }
+    50% { transform: scale(1.05); color: #ffb3c1; }
+  }
+
+  .divider {
+    width: 60%;
+    margin: 20px auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #c8a84b88, transparent);
+  }
+
+  /* Fireworks canvas */
+  #fireworks {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  /* Button */
+  .btn {
+    margin-top: 24px;
+    background: linear-gradient(135deg, #1a4a22, #2d7a3a);
+    border: 1.5px solid #c8a84b88;
+    color: #f0d060;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 12px 32px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+  }
+  .btn:hover {
+    background: linear-gradient(135deg, #2d7a3a, #3d9e4a);
+    box-shadow: 0 0 20px #c8a84b44, 0 0 40px #00aa4422;
+    transform: scale(1.05);
+  }
+
+  /* Floating rose petals */
+  .petal {
+    position: fixed;
+    pointer-events: none;
+    z-index: 3;
+    font-size: 18px;
+    animation: petalFall linear infinite;
+    opacity: 0.7;
+  }
+
+  @keyframes petalFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 0.8; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<canvas class="stars-canvas" id="stars"></canvas>
+
+<!-- Fireworks -->
+<canvas id="fireworks"></canvas>
+
+<!-- Moon -->
+<div class="moon">
+  <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="40" cy="40" r="35" fill="#f5d060"/>
+    <circle cx="55" cy="25" r="28" fill="#0a1a0f"/>
+    <circle cx="25" cy="30" r="3" fill="#f5d060" opacity="0.3"/>
+    <circle cx="35" cy="50" r="2" fill="#f5d060" opacity="0.2"/>
+    <!-- Star next to moon -->
+    <polygon points="70,10 72,16 78,16 73,20 75,26 70,22 65,26 67,20 62,16 68,16" fill="#f5d060"/>
+  </svg>
+</div>
+
+<!-- Lanterns -->
+<div class="lantern">
+  <svg width="40" height="100" viewBox="0 0 40 100">
+    <line x1="20" y1="0" x2="20" y2="10" stroke="#c8a84b" stroke-width="2"/>
+    <rect x="8" y="10" width="24" height="40" rx="6" fill="#c8100a" stroke="#f0a020" stroke-width="1.5"/>
+    <rect x="4" y="10" width="32" height="5" rx="2" fill="#f0a020"/>
+    <rect x="4" y="45" width="32" height="5" rx="2" fill="#f0a020"/>
+    <ellipse cx="20" cy="30" rx="6" ry="8" fill="#ffdd00" opacity="0.6"/>
+    <rect x="16" y="50" width="8" height="10" rx="3" fill="#f0a020"/>
+  </svg>
+</div>
+<div class="lantern">
+  <svg width="40" height="100" viewBox="0 0 40 100">
+    <line x1="20" y1="0" x2="20" y2="10" stroke="#c8a84b" stroke-width="2"/>
+    <rect x="8" y="10" width="24" height="40" rx="6" fill="#0a4a8a" stroke="#4ab0f0" stroke-width="1.5"/>
+    <rect x="4" y="10" width="32" height="5" rx="2" fill="#4ab0f0"/>
+    <rect x="4" y="45" width="32" height="5" rx="2" fill="#4ab0f0"/>
+    <ellipse cx="20" cy="30" rx="6" ry="8" fill="#aaddff" opacity="0.5"/>
+    <rect x="16" y="50" width="8" height="10" rx="3" fill="#4ab0f0"/>
+  </svg>
+</div>
+<div class="lantern">
+  <svg width="35" height="85" viewBox="0 0 40 100">
+    <line x1="20" y1="0" x2="20" y2="10" stroke="#c8a84b" stroke-width="2"/>
+    <rect x="8" y="10" width="24" height="40" rx="6" fill="#5a1a6a" stroke="#cc66ff" stroke-width="1.5"/>
+    <rect x="4" y="10" width="32" height="5" rx="2" fill="#cc66ff"/>
+    <rect x="4" y="45" width="32" height="5" rx="2" fill="#cc66ff"/>
+    <ellipse cx="20" cy="30" rx="6" ry="8" fill="#ddaaff" opacity="0.5"/>
+    <rect x="16" y="50" width="8" height="10" rx="3" fill="#cc66ff"/>
+  </svg>
+</div>
+<div class="lantern">
+  <svg width="35" height="85" viewBox="0 0 40 100">
+    <line x1="20" y1="0" x2="20" y2="10" stroke="#c8a84b" stroke-width="2"/>
+    <rect x="8" y="10" width="24" height="40" rx="6" fill="#1a4a10" stroke="#66dd44" stroke-width="1.5"/>
+    <rect x="4" y="10" width="32" height="5" rx="2" fill="#66dd44"/>
+    <rect x="4" y="45" width="32" height="5" rx="2" fill="#66dd44"/>
+    <ellipse cx="20" cy="30" rx="6" ry="8" fill="#aaffaa" opacity="0.5"/>
+    <rect x="16" y="50" width="8" height="10" rx="3" fill="#66dd44"/>
+  </svg>
+</div>
+
+<!-- Main Card -->
+<div class="card">
+  <div class="eid-title">عيد الأضحى المبارك 🌙</div>
+  <div class="sub-title">✦ تقبّل الله منّا ومنكم صالح الأعمال ✦</div>
+
+  <div class="divider"></div>
+
+  <!-- SVG Sheep -->
+  <div class="sheep-container">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+      <!-- Shadow -->
+      <ellipse cx="100" cy="188" rx="50" ry="8" fill="#00000033"/>
+
+      <!-- Legs -->
+      <rect x="68" y="148" width="14" height="36" rx="6" fill="#c8c8c8"/>
+      <rect x="118" y="148" width="14" height="36" rx="6" fill="#c8c8c8"/>
+      <rect x="80" y="152" width="12" height="30" rx="5" fill="#b8b8b8"/>
+      <rect x="108" y="152" width="12" height="30" rx="5" fill="#b8b8b8"/>
+      <!-- Hooves -->
+      <rect x="67" y="178" width="16" height="8" rx="4" fill="#6b4226"/>
+      <rect x="117" y="178" width="16" height="8" rx="4" fill="#6b4226"/>
+      <rect x="79" y="177" width="14" height="7" rx="3" fill="#6b4226"/>
+      <rect x="107" y="177" width="14" height="7" rx="3" fill="#6b4226"/>
+
+      <!-- Body fluffy clouds -->
+      <ellipse cx="100" cy="130" rx="52" ry="38" fill="white"/>
+      <circle cx="65" cy="120" r="25" fill="white"/>
+      <circle cx="80" cy="108" r="28" fill="white"/>
+      <circle cx="100" cy="102" r="30" fill="white"/>
+      <circle cx="122" cy="108" r="27" fill="white"/>
+      <circle cx="138" cy="120" r="24" fill="white"/>
+      <circle cx="70" cy="135" r="22" fill="white"/>
+      <circle cx="130" cy="135" r="22" fill="white"/>
+
+      <!-- Tail -->
+      <circle cx="152" cy="128" r="14" fill="white"/>
+      <circle cx="160" cy="122" r="10" fill="white"/>
+
+      <!-- Head -->
+      <ellipse cx="60" cy="108" rx="26" ry="22" fill="#e8e8e8"/>
+      <!-- Snout -->
+      <ellipse cx="44" cy="116" rx="16" ry="12" fill="#d8c8c0"/>
+      <!-- Nostrils -->
+      <circle cx="40" cy="118" r="3" fill="#b09090"/>
+      <circle cx="48" cy="118" r="3" fill="#b09090"/>
+      <!-- Mouth smile -->
+      <path d="M38 122 Q44 126 50 122" fill="none" stroke="#b09090" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- Eyes -->
+      <ellipse cx="58" cy="102" rx="7" ry="8" fill="white"/>
+      <circle cx="58" cy="103" r="4.5" fill="#2a1a0a"/>
+      <circle cx="56" cy="101" r="1.5" fill="white"/>
+      <!-- Sparkle in eye -->
+      <circle cx="60" cy="101" r="1" fill="white"/>
+
+      <!-- Ear -->
+      <ellipse cx="72" cy="88" rx="9" ry="14" fill="#e0d8d0" transform="rotate(-20 72 88)"/>
+      <ellipse cx="72" cy="89" rx="5" ry="9" fill="#e8b0b0" transform="rotate(-20 72 89)"/>
+
+      <!-- Fluffy head top -->
+      <circle cx="60" cy="88" r="18" fill="white"/>
+      <circle cx="48" cy="92" r="14" fill="white"/>
+      <circle cx="72" cy="90" r="13" fill="white"/>
+
+      <!-- Little bow / flower on head -->
+      <circle cx="60" cy="76" r="5" fill="#ff8fa3"/>
+      <circle cx="54" cy="72" r="4" fill="#ff8fa3"/>
+      <circle cx="66" cy="72" r="4" fill="#ffb3c1"/>
+      <circle cx="60" cy="68" r="4" fill="#ff8fa3"/>
+      <circle cx="60" cy="76" r="3" fill="#ffe0e8"/>
+
+      <!-- Sparkles around sheep -->
+      <text x="158" y="95" font-size="14" fill="#f0d060">✦</text>
+      <text x="26" y="95" font-size="12" fill="#f0d060">✦</text>
+      <text x="148" y="155" font-size="10" fill="#f0d060">✦</text>
+    </svg>
+  </div>
+
+  <div class="hearts-row">💚 ❤️ 💚 ❤️ 💚</div>
+
+  <p class="message">
+    يا أحلى إنسانة في الدنيا كلها 🌸<br>
+    كل سنة وانتِ عيدي وفرحتي<br>
+    وأجمل هديّة ربنا وهبهالي 🎁
+  </p>
+
+  <div class="divider"></div>
+
+  <p class="love-text">💖 وكل سنة وانتِ حبيبتي 💖</p>
+
+  <div class="divider"></div>
+
+  <p class="message" style="font-size: 1.1rem; color: #a0c8a0; line-height: 2;">
+    ربنا يبارك فيكِ ويحفظك<br>
+    ويجعل عيدنا ده أحلى عيد 🌙⭐
+  </p>
+
+  <button class="btn" onclick="launchFireworks()">🎆 احتفلي معايا! 🎆</button>
+</div>
+
+<script>
+// ====== Stars ======
+const starsCanvas = document.getElementById('stars');
+const sCtx = starsCanvas.getContext('2d');
+function resizeStars() {
+  starsCanvas.width = window.innerWidth;
+  starsCanvas.height = window.innerHeight;
+}
+resizeStars();
+window.addEventListener('resize', () => { resizeStars(); drawStars(); });
+
+const stars = [];
+for (let i = 0; i < 200; i++) {
+  stars.push({
+    x: Math.random(),
+    y: Math.random(),
+    r: Math.random() * 1.8 + 0.3,
+    alpha: Math.random(),
+    speed: Math.random() * 0.02 + 0.005
+  });
+}
+
+function drawStars() {
+  sCtx.clearRect(0, 0, starsCanvas.width, starsCanvas.height);
+  const now = Date.now() / 1000;
+  stars.forEach(s => {
+    const a = 0.4 + 0.6 * Math.abs(Math.sin(now * s.speed * 10 + s.alpha * 100));
+    sCtx.beginPath();
+    sCtx.arc(s.x * starsCanvas.width, s.y * starsCanvas.height, s.r, 0, Math.PI * 2);
+    sCtx.fillStyle = `rgba(255,240,180,${a})`;
+    sCtx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+// ====== Fireworks ======
+const fwCanvas = document.getElementById('fireworks');
+const fCtx = fwCanvas.getContext('2d');
+fwCanvas.width = window.innerWidth;
+fwCanvas.height = window.innerHeight;
+window.addEventListener('resize', () => {
+  fwCanvas.width = window.innerWidth;
+  fwCanvas.height = window.innerHeight;
+});
+
+const particles = [];
+const COLORS = ['#ff8fa3','#f0d060','#66dd44','#4ab0f0','#cc66ff','#ff6644','#ffffff'];
+
+function createFirework(x, y) {
+  const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+  const count = 60 + Math.floor(Math.random() * 40);
+  for (let i = 0; i < count; i++) {
+    const angle = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+    const speed = 2 + Math.random() * 5;
+    particles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      alpha: 1,
+      color,
+      size: 1.5 + Math.random() * 2,
+      gravity: 0.08 + Math.random() * 0.06
+    });
+  }
+}
+
+let animating = false;
+function animateFireworks() {
+  fCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += p.gravity;
+    p.vx *= 0.98;
+    p.alpha -= 0.015;
+    if (p.alpha <= 0) { particles.splice(i, 1); continue; }
+    fCtx.beginPath();
+    fCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    fCtx.fillStyle = p.color + Math.floor(p.alpha * 255).toString(16).padStart(2,'0');
+    fCtx.fill();
+  }
+  if (particles.length > 0 || animating) requestAnimationFrame(animateFireworks);
+}
+
+let fwInterval;
+function launchFireworks() {
+  animating = true;
+  animateFireworks();
+  let count = 0;
+  fwInterval && clearInterval(fwInterval);
+  fwInterval = setInterval(() => {
+    const x = 100 + Math.random() * (window.innerWidth - 200);
+    const y = 80 + Math.random() * (window.innerHeight * 0.5);
+    createFirework(x, y);
+    count++;
+    if (count >= 12) {
+      clearInterval(fwInterval);
+      animating = false;
+    }
+  }, 300);
+}
+
+// Auto-launch on load after delay
+setTimeout(() => launchFireworks(), 1500);
+
+// ====== Rose petals ======
+const petalEmojis = ['🌸','🌹','❤️','💖','🌺','✨'];
+function createPetal() {
+  const el = document.createElement('div');
+  el.className = 'petal';
+  el.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+  el.style.left = Math.random() * 100 + 'vw';
+  el.style.fontSize = (14 + Math.random() * 12) + 'px';
+  const dur = 6 + Math.random() * 6;
+  el.style.animationDuration = dur + 's';
+  el.style.animationDelay = (-Math.random() * dur) + 's';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), dur * 1000 * 2);
+}
+for (let i = 0; i < 18; i++) createPetal();
+setInterval(createPetal, 2500);
+</script>
+</body>
+</html>
